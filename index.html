@@ -18,6 +18,7 @@
         --terminal-glow: rgba(255, 153, 51, 0.2);
         --whatsapp-green: #25D366;
         --chakra-blue: #99CCFF;
+        --revolution-red: #FF3333;
     }
 
     body {
@@ -151,14 +152,22 @@
 
     .links {
         margin: 30px 0;
-        font-size: 1.3rem;
+        font-size: 1.5rem;
+        line-height: 1.8;
+    }
+    
+    .link-item {
+        margin-bottom: 15px;
+        display: flex;
+        flex-direction: column;
     }
     
     .links a {
         color: var(--color-saffron);
         text-decoration: none;
-        margin-right: 20px;
         border-bottom: 1px dotted #555;
+        display: inline-block;
+        margin-bottom: 5px;
     }
     
     .links a:hover {
@@ -247,6 +256,28 @@
         font-size: 1.2rem;
     }
 
+    .strikethrough {
+        text-decoration: line-through;
+        color: #888;
+    }
+    
+    .revolution-text {
+        color: var(--revolution-red);
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(255, 51, 51, 0.7);
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes glow {
+        from { text-shadow: 0 0 5px rgba(255, 51, 51, 0.7); }
+        to { text-shadow: 0 0 15px rgba(255, 51, 51, 1), 0 0 20px rgba(255, 51, 51, 0.8); }
+    }
+    
+    .link-description {
+        margin-left: 10px;
+        font-size: 1.3rem;
+    }
+
     @media (max-width: 600px) {
         h1 { font-size: 2rem; }
         h2 { font-size: 1.4rem; }
@@ -269,6 +300,12 @@
         .presentation-link {
             font-size: 1.1rem;
             padding: 3px 6px;
+        }
+        .links {
+            font-size: 1.3rem;
+        }
+        .link-description {
+            font-size: 1.1rem;
         }
     }
 </style>
@@ -327,10 +364,19 @@
         </div>
 
         <div class="links">
-            <strong>EXPLORE OUR PLATFORM:</strong><br>
-            <a href="http://www.clubicles.com" target="_blank">www.clubicles.com</a>
-            <a href="http://www.clubicles.club" target="_blank">www.clubicles.club</a>
-            <a href="https://linktr.ee/BharathBholeY" target="_blank">About Founder</a>
+            <strong>EXPLORE OUR PLATFORM:</strong><br><br>
+            <div class="link-item">
+                <a href="http://www.clubicles.com" target="_blank">www.clubicles.com</a>
+                <span class="link-description">- Aggregating.</span>
+            </div>
+            <div class="link-item">
+                <a href="http://www.clubicles.club" target="_blank">www.clubicles.club</a>
+                <span class="link-description">- <span class="strikethrough">JOIN</span> <span class="revolution-text">START THE REVOLUTION</span> by joining free for a month.</span>
+            </div>
+            <div class="link-item">
+                <a href="https://linktr.ee/BharathBholeY" target="_blank">the_ipnotec</a>
+                <span class="link-description">- About Founder</span>
+            </div>
         </div>
 
         <div class="closing">
